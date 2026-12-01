@@ -1,0 +1,111 @@
+/* ServiceFlow landing page (/serviceflow).
+   Every rule is scoped under .sf-page so the bare element rules below cannot leak into the rest
+   of the site, and so they outrank the site's Tailwind base layer inside this page.
+   Layout: left-aligned page on a 1120px measure. The dispatch board is the one loud element;
+   everything else is ink on a cool neutral, with brand blue for actions and orange only for the founding offer. */
+.sf-page {
+  --bg: #F7F8FA; --surface: #FFFFFF; --surface-2: #EEF1F5; --border: #DDE1E8;
+  --ink: #0E1116; --muted: #566070; --brand: #0B5FFF; --on-brand: #FFFFFF; --offer: #C2410C; --offer-bg: #FFF1E6;
+  --st-sched: #E8F0FF; --st-drive: #EDE7FF; --st-site: #DDF7E7; --st-parts: #FFEBD9; --st-done: #EEF1F5;
+  --tx-sched: #1E40AF; --tx-drive: #6D28D9; --tx-site: #15803D; --tx-parts: #C2410C; --tx-done: #566070;
+  --ty-repair: #0B5FFF; --ty-pm: #0F9D8A; --ty-install: #8B5CF6; --ty-emerg: #E5484D;
+  --display: var(--font-poppins), "Segoe UI", system-ui, sans-serif;
+  --body: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+
+  background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body);
+}
+
+/* The page was designed against browser defaults. These three rules put back what the site's
+   Tailwind reset removes: content-box sizing on the measure, list bullets, and <small> sizing. */
+.sf-page .wrap { box-sizing: content-box; }
+.sf-page ul { list-style: disc; }
+.sf-page small { font-size: smaller; }
+
+.sf-page .wrap { max-width: 1120px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.sf-page h1, .sf-page h2, .sf-page h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+.sf-page h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); font-weight: 700; letter-spacing: -0.02em; }
+.sf-page h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 600; letter-spacing: -0.01em; }
+.sf-page h3 { font-size: 1.1rem; font-weight: 600; }
+.sf-page p { margin: 0; max-width: 65ch; }
+.sf-page a { color: var(--brand); }
+.sf-page a:focus-visible, .sf-page .btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.sf-page .muted { color: var(--muted); }
+.sf-page .label { font: 600 0.78rem/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sf-page section { padding-block: clamp(48px, 8vw, 88px); }
+.sf-page section + section { border-top: 1px solid var(--border); }
+.sf-page .stack { display: grid; gap: 16px; }
+.sf-page .btn { display: inline-block; background: var(--brand); color: var(--on-brand); font: 600 1rem/1 var(--body); padding: 16px 22px; border-radius: 8px; text-decoration: none; }
+.sf-page .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+
+/* top bar */
+.sf-page .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
+.sf-page .brand { font: 700 1.15rem/1 var(--display); letter-spacing: -0.01em; }
+.sf-page .brand span { color: var(--muted); font-weight: 500; }
+
+/* hero */
+.sf-page .hero { padding-block: clamp(28px, 6vw, 64px) clamp(40px, 7vw, 80px); display: grid; gap: 36px; }
+.sf-page .hero p.lead { font-size: 1.2rem; max-width: 56ch; }
+.sf-page .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.sf-page .badge { display: inline-block; background: var(--offer-bg); color: var(--offer); font: 600 0.85rem/1 var(--body); padding: 8px 12px; border-radius: 6px; justify-self: start; }
+
+/* board illustration */
+.sf-page .board-shell { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 0; min-width: 0; }
+.sf-page .board-scroll { overflow-x: auto; }
+.sf-page .board { min-width: 760px; display: grid; grid-template-columns: 124px repeat(9, 1fr); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.sf-page .board > div { border-bottom: 1px solid var(--border); }
+.sf-page .hour { padding: 10px 8px; color: var(--muted); font-weight: 500; background: var(--surface-2); border-left: 1px solid var(--border); }
+.sf-page .corner { background: var(--surface-2); padding: 10px 12px; color: var(--muted); font-weight: 600; }
+.sf-page .tech { padding: 12px; font-weight: 600; display: grid; align-content: center; gap: 2px; }
+.sf-page .tech small { font-weight: 400; color: var(--muted); }
+.sf-page .lane { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; padding: 8px 6px; min-height: 64px;
+  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px); background-size: calc(100% / 9) 100%; }
+.sf-page .job { border-radius: 6px; padding: 7px 8px 7px 11px; border-left: 4px solid var(--ty-repair); line-height: 1.3; min-width: 0; overflow: hidden; }
+.sf-page .job b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-page .job span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.85; }
+.sf-page .sched { background: var(--st-sched); color: var(--tx-sched); }
+.sf-page .drive { background: var(--st-drive); color: var(--tx-drive); }
+.sf-page .site  { background: var(--st-site);  color: var(--tx-site); }
+.sf-page .parts { background: var(--st-parts); color: var(--tx-parts); }
+.sf-page .done  { background: var(--st-done);  color: var(--tx-done); }
+.sf-page .pm { border-left-color: var(--ty-pm); } .sf-page .install { border-left-color: var(--ty-install); } .sf-page .emerg { border-left-color: var(--ty-emerg); outline: 2px solid var(--ty-emerg); outline-offset: -2px; }
+.sf-page .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 12px 14px; font-size: 0.8rem; color: var(--muted); }
+.sf-page .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* proof */
+.sf-page .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; }
+.sf-page .proof strong { display: block; font: 700 2rem/1.1 var(--display); letter-spacing: -0.02em; }
+
+/* roles */
+.sf-page .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 32px; }
+.sf-page .roles ul, .sf-page .fit ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.sf-page .roles li, .sf-page .fit li { min-width: 0; }
+
+/* roadmap table */
+.sf-page .table-scroll { overflow-x: auto; }
+.sf-page table { border-collapse: collapse; width: 100%; min-width: 560px; }
+.sf-page th, .sf-page td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.sf-page th { font: 600 0.78rem/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sf-page .pill { display: inline-block; font: 600 0.78rem/1 var(--body); padding: 6px 9px; border-radius: 999px; white-space: nowrap; }
+.sf-page .pill.live { background: var(--st-site); color: var(--tx-site); }
+.sf-page .pill.wip { background: var(--st-sched); color: var(--tx-sched); }
+.sf-page .pill.next { background: var(--st-done); color: var(--tx-done); }
+
+/* pricing */
+.sf-page .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.sf-page .plan { padding: 26px 24px; display: grid; gap: 10px; align-content: start; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0 -1px -1px 0; }
+.sf-page .price { font: 700 2.3rem/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.sf-page .price small { font: 500 0.95rem/1 var(--body); color: var(--muted); letter-spacing: 0; }
+.sf-page .was { color: var(--muted); font-size: 0.95rem; }
+.sf-page .offer { background: var(--offer-bg); border-radius: 12px; padding: clamp(22px, 4vw, 36px); display: grid; gap: 14px; }
+.sf-page .offer h3 { color: var(--offer); font-size: 1.3rem; }
+.sf-page .offer ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-width: 70ch; }
+
+/* faq */
+.sf-page .faq { display: grid; gap: 0; max-width: 760px; }
+.sf-page details { border-bottom: 1px solid var(--border); padding-block: 16px; }
+.sf-page summary { cursor: pointer; font: 600 1.05rem/1.4 var(--display); }
+.sf-page details p { margin-top: 10px; color: var(--muted); }
+
+.sf-page .final { display: grid; gap: 18px; }
+.sf-page .phone { font-variant-numeric: tabular-nums; user-select: all; font-weight: 600; }
+.sf-page .foot { padding-block: 28px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
